@@ -3,8 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PrimaryNav from '../components/PrimaryNav.astro';
 
 const talks = [
-  { title: 'Reconfigurable Intelligent Surfaces: From Theory to Implementation', detail: 'NI Days, Wireless Round Table Conference · July 2026 · 40+ experts from academia and industry', href: 'https://www.yottavolt.com/wireless-round-table-conference/' },
-  { title: '5G Channel Measurement in Manufacturing', detail: 'IET Antennas & Propagation Colloquium · November 2024 · 480 attendees', href: 'https://engx.theiet.org/b/blogs/posts/iet-antennas-propagation-colloquium' },
+  { title: 'Reconfigurable Intelligent Surface: An Alternative Perspective on Configuration', detail: 'Workshop on Enabling Technologies for 6G & Beyond · Middlesex University, London, UK · 2026 · 40+ academics and students', href: 'https://www.eventbrite.co.uk/e/workshop-on-enabling-technologies-for-6g-beyond-hybrid-workshop-tickets-2000660520473?aff=ebdssbdestsearch' },
+  { title: 'Reconfigurable Intelligent Surfaces: From Theory to Implementation', detail: 'NI Round Table, Wireless Round Table Conference · Birmingham, UK · 2026 · 40+ academic and industry experts', href: 'https://www.yottavolt.com/wireless-round-table-conference/' },
+  { title: '5G Channel Measurement in Manufacturing', detail: 'IET Antennas & Propagation Colloquium · Online · 2024 · 480 attendees', href: 'https://engx.theiet.org/b/blogs/posts/iet-antennas-propagation-colloquium' },
 ];
 
 const mediaMentions = [
@@ -15,7 +16,7 @@ const organising = [
   {
     role: 'Organising Committee · Session Chair',
     title: 'WMG Annual Conference 2025: Recycling and Circular Economy',
-    detail: 'December 2025 · 100+ attendees · Chaired 2 sessions',
+    detail: 'December 2025 · 100+ attendees · Session chair',
   },
 ];
 
@@ -101,7 +102,6 @@ const reviewers = [
 
     <footer>
       <a href="/">← Return to the home page</a>
-      <p>Last updated: August 2026</p>
     </footer>
   </div>
 </BaseLayout>
@@ -121,15 +121,15 @@ const reviewers = [
   nav a[aria-current="page"] { color: #4d5d37; text-decoration-thickness: 2px; }
   .section { padding: 30px 34px; border-top: 1px solid #9ca888; background: rgb(255 253 245 / 94%); }
   .section:first-child { border-top: 0; }
-  h1, h2, h3 { color: #4d5d37; font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
-  h1 { margin: 0; font-size: 2.15rem; }
-  h2 { margin: 0 0 16px; font-size: 1.55rem; }
-  h3 { margin: 0; font-size: 1.16rem; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+  h1 { margin: 0; color: #4d5d37; font-size: 2.15rem; }
+  h2 { margin: 0 0 16px; color: #3f403b; font-size: 1.55rem; }
+  h3 { margin: 0; color: #4d5d37; font-size: 1.16rem; }
   p { margin: 0 0 16px; }
   .activity-list { margin: 0; padding-left: 28px; }
   .activity-entry { padding: 5px 0 11px; }
   .activity-entry h3 { color: #25251f; font-family: inherit; font-size: 1rem; }
-  .activity-entry h3 a { color: #25251f; }
+  .activity-entry h3 a { color: #6d4931; }
   .activity-entry h3 a:hover,
   .activity-entry h3 a:focus-visible { color: #4d5d37; }
   .activity-entry p { margin: 2px 0 0; color: #525b46; }
