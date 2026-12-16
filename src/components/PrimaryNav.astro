@@ -1,6 +1,6 @@
 ---
 interface Props {
-  active?: 'home' | 'research' | 'publications' | 'activities' | 'students' | 'contact';
+  active?: 'home' | 'research' | 'publications' | 'activities' | 'people' | 'contact';
   researchPage?: 'vision' | 'themes';
 }
 
@@ -22,7 +22,7 @@ const { active, researchPage } = Astro.props;
 
   <a href="/publications/" aria-current={active === 'publications' ? 'page' : undefined}>Publications</a>
   <a href="/activities/" aria-current={active === 'activities' ? 'page' : undefined}>Activities</a>
-  <a href="/students/" aria-current={active === 'students' ? 'page' : undefined}>Students</a>
+  <a href="/people/" aria-current={active === 'people' ? 'page' : undefined}>People</a>
   <a href="/contact/" aria-current={active === 'contact' ? 'page' : undefined}>Contact</a>
 </nav>
 

@@ -2,42 +2,60 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PrimaryNav from '../components/PrimaryNav.astro';
 
-const currentStudents = [
-  {
-    name: 'Xinjie Luo',
-    period: 'Oct 2025-Oct 2029',
-    degree: 'PhD',
-    topic: 'Chaotic-Cavity-Backed Dynamic Metasurface Antennas for Holographic MIMO Communications',
-  },
-  {
-    name: 'Zhanle Zhao',
-    period: 'Oct 2022-Oct 2026',
-    degree: 'PhD',
-    topic: 'Performance and Energy Analysis of Vehicle-to-Vehicle Communication for Rural Areas',
-  },
-];
+const affiliation = 'WMG, University of Warwick';
 
-const alumni = [
+const groups = [
   {
-    name: 'Yunqi Xu',
-    period: 'Oct 2025-Oct 2026',
-    degree: 'MSc',
-    thesis: 'AI-Driven Wireless Sensing for Smart Manufacturing',
-    outcome: 'Distinction',
+    title: 'Postdoc',
+    people: [
+      {
+        name: 'Zhanle Zhao',
+        period: 'Oct 2026 - present',
+        topic: 'Reconfigurable Intelligent Surfaces for Resilient Communication in Manufacturing',
+      },
+    ],
   },
   {
-    name: 'Xinjie Luo',
-    period: 'Oct 2024-Oct 2025',
-    degree: 'MSc',
-    thesis: 'Advancing intelligent transportation systems: Enhancing V2X communication through 6G-enabled technologies',
-    outcome: 'Distinction',
+    title: 'PhD Students',
+    people: [
+      {
+        name: 'Xinjie Luo',
+        period: 'Oct 2025 - Oct 2029',
+        topic: 'Chaotic-Cavity-Backed Dynamic Metasurface Antennas for Holographic MIMO Communications',
+      },
+    ],
+  },
+  {
+    title: 'Alumni',
+    people: [
+      {
+        name: 'Zhanle Zhao',
+        degree: 'PhD',
+        period: 'Oct 2022 - Oct 2026',
+        topic: 'Performance and Energy Analysis of Vehicle-to-Vehicle Communication for Rural Areas',
+      },
+      {
+        name: 'Yunqi Xu',
+        degree: 'MSc',
+        period: 'Oct 2025 - Oct 2026',
+        topic: 'AI-Driven Wireless Sensing for Smart Manufacturing',
+        outcome: 'Distinction',
+      },
+      {
+        name: 'Xinjie Luo',
+        degree: 'MSc',
+        period: 'Oct 2024 - Oct 2025',
+        topic: 'Advancing intelligent transportation systems: Enhancing V2X communication through 6G-enabled technologies',
+        outcome: 'Distinction',
+      },
+    ],
   },
 ];
 ---
 
 <BaseLayout
-  title="PhD Students · Son Dinh-Van"
-  description="Prospective PhD student information, current students and alumni supervised by Son Dinh-Van."
+  title="People · Son Dinh-Van"
+  description="Meet the postdoctoral researchers, PhD students and alumni who have worked with Son Dinh-Van at WMG, University of Warwick."
 >
   <div class="page">
     <header class="site-header">
@@ -45,58 +63,47 @@ const alumni = [
         <a class="site-name" href="/">Son Dinh-Van</a>
         <p>Welcome to my website</p>
       </div>
-      <PrimaryNav active="students" />
+      <PrimaryNav active="people" />
     </header>
 
     <main>
       <section class="section">
-        <h1>Students</h1>
+        <h1>People</h1>
       </section>
 
-      <section class="section prospective">
-        <h2>Prospective PhD Students</h2>
+      {groups.map((group) => (
+        <section class="section">
+          <h2>{group.title}</h2>
+          <ol class="people-list">
+            {group.people.map((person) => (
+              <li class="person-entry">
+                <h3>
+                  <strong>{person.name}</strong>{'degree' in person && ` (${person.degree})`}, {affiliation}. <span class="period">{person.period}.</span>
+                </h3>
+                <p class="person-detail">
+                  {person.topic}
+                  {'outcome' in person && person.outcome && <span class="outcome"> — {person.outcome}</span>}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+
+      <section class="section prospective" id="join-us">
+        <h2>Join Us</h2>
         <p>
-          If you would like to pursue a PhD under my supervision, or are interested in collaborating, please feel free to get in touch.
+          If you’re interested in pursuing a PhD under my supervision, joining me as a postdoctoral researcher or collaborating on a project, please get in touch.
         </p>
-        <p>Some things that are helpful to have:</p>
+        <p>For prospective PhD students, the following are helpful:</p>
         <ul>
           <li>A good background in mathematics, machine learning, signal processing or wireless communications</li>
           <li>A research direction that genuinely interests you</li>
           <li>A willingness to work hard — trust me, it pays off</li>
         </ul>
         <p>
-          Email: <a href="mailto:son.v.dinh@warwick.ac.uk?subject=Prospective%20PhD%20student">son.v.dinh@warwick.ac.uk</a>
+          Email: <a href="mailto:son.v.dinh@warwick.ac.uk">son.v.dinh@warwick.ac.uk</a>
         </p>
-      </section>
-
-      <section class="section">
-        <h2>Current Students</h2>
-        <div class="student-list">
-          {currentStudents.map((student) => (
-            <article class="student-entry">
-              <div>
-                <h3>{student.name}</h3>
-                <p class="meta">{student.degree} · {student.period}</p>
-              </div>
-              <p class="student-detail">{student.topic}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section class="section">
-        <h2>Alumni</h2>
-        <div class="student-list">
-          {alumni.map((student) => (
-            <article class="student-entry">
-              <div>
-                <h3>{student.name}</h3>
-                <p class="meta">{student.degree} · {student.period}</p>
-              </div>
-              <p class="student-detail">{student.thesis} <span class="outcome">— {student.outcome}</span></p>
-            </article>
-          ))}
-        </div>
       </section>
     </main>
 
@@ -191,13 +198,9 @@ const alumni = [
     text-decoration-thickness: 2px;
   }
 
-  .intro,
   .section {
-    padding: 30px 34px;
+    padding: 16px 34px;
     background: rgb(255 253 245 / 94%);
-  }
-
-  .section {
     border-top: 1px solid #9ca888;
   }
 
@@ -210,8 +213,7 @@ const alumni = [
   }
 
   h1,
-  h2,
-  h3 {
+  h2 {
     font-family: Georgia, "Times New Roman", serif;
     line-height: 1.2;
   }
@@ -223,15 +225,9 @@ const alumni = [
   }
 
   h2 {
-    margin: 0 0 20px;
+    margin: 0 0 14px;
     color: #3f403b;
     font-size: 1.55rem;
-  }
-
-  h3 {
-    margin: 0;
-    color: #4d5d37;
-    font-size: 1.18rem;
   }
 
   p { margin: 0 0 16px; }
@@ -243,34 +239,35 @@ const alumni = [
 
   li::marker { color: #6d4931; }
 
-  .student-list {
+  .people-list {
     display: grid;
-    gap: 16px;
-  }
-
-  .student-entry {
-    display: grid;
-    grid-template-columns: minmax(180px, 0.36fr) minmax(0, 1fr);
     gap: 20px;
-    padding: 10px 0;
-    border-bottom: 0;
-  }
-
-  .student-entry:first-child { padding-top: 0; }
-  .student-entry:last-child { border-bottom: 0; }
-
-  .student-entry h3,
-  .student-detail { color: #525b46; }
-
-  .meta {
-    margin: 4px 0 0;
-    color: #5f624f;
-    font-size: 0.9rem;
-  }
-
-  .student-detail {
     margin: 0;
+    padding-inline-start: 1.5rem;
   }
+
+  .person-entry {
+    line-height: 1.4;
+    color: #525b46;
+  }
+
+  .person-entry h3 {
+    margin: 0;
+    font: inherit;
+    font-size: 0.94rem;
+    color: #5f624f;
+  }
+
+  .person-entry::marker,
+  .person-entry strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #4d5d37;
+  }
+
+  .period { white-space: nowrap; }
+  .person-detail { margin: 4px 0 0; }
 
   .outcome {
     color: #5f624f;
@@ -306,8 +303,7 @@ const alumni = [
       background: #fffdf5;
     }
     nav a { padding-right: 14px; }
-    .intro, .section { padding: 26px 20px; }
-    .student-entry { grid-template-columns: 1fr; }
+    .section { padding: 14px 20px; }
     footer { padding: 13px 20px; }
   }
 </style>
