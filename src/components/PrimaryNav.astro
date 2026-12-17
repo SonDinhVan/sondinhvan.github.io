@@ -8,15 +8,15 @@ const { active, researchPage } = Astro.props;
 ---
 
 <nav class="primary-nav" aria-label="Primary navigation">
-  <a href="/#home" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
+  <a href="/" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
 
   <div class:list={['research-dropdown', active === 'research' && 'section-current']}>
-    <button class="research-trigger" type="button" aria-haspopup="menu">
+    <button class="research-trigger" type="button" aria-haspopup="true" aria-expanded="false">
       Research <span aria-hidden="true">▾</span>
     </button>
-    <div class="research-menu" role="menu">
-      <a href="/research/" role="menuitem" aria-current={researchPage === 'vision' ? 'page' : undefined}>Vision</a>
-      <a href="/research/research_theme/" role="menuitem" aria-current={researchPage === 'themes' ? 'page' : undefined}>Research Themes</a>
+    <div class="research-menu">
+      <a href="/research/" aria-current={researchPage === 'vision' ? 'page' : undefined}>Vision</a>
+      <a href="/research/research_theme/" aria-current={researchPage === 'themes' ? 'page' : undefined}>Research Themes</a>
     </div>
   </div>
 
@@ -26,72 +26,92 @@ const { active, researchPage } = Astro.props;
   <a href="/contact/" aria-current={active === 'contact' ? 'page' : undefined}>Contact</a>
 </nav>
 
+<script>
+  for (const dropdown of document.querySelectorAll<HTMLElement>('.research-dropdown')) {
+    const trigger = dropdown.querySelector<HTMLButtonElement>('.research-trigger');
+    if (!trigger) continue;
+
+    const setOpen = (open: boolean) => {
+      dropdown.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+    };
+
+    trigger.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setOpen(!dropdown.classList.contains('is-open'));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!dropdown.contains(event.target as Node)) setOpen(false);
+    });
+
+    dropdown.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        trigger.focus();
+      }
+    });
+  }
+</script>
+
 <style>
   .primary-nav {
-    position: absolute;
-    z-index: 20;
-    top: 20px;
-    right: 22px;
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    padding: 8px 0 8px 22px;
-    background: transparent;
+    align-items: center;
+    gap: 0 18px;
+    padding: 0 var(--gutter) 0 0;
   }
 
   .primary-nav > a,
   .research-trigger {
-    padding: 3px 18px 3px 0;
-    color: #6d4931;
-    font-family: "Trebuchet MS", Arial, sans-serif;
-    font-size: 0.9rem;
-    font-weight: bold;
+    padding: 3px 0;
+    border: 0;
+    background: transparent;
+    color: var(--brown);
+    font-family: var(--font-sans);
+    font-size: var(--fs-small);
+    font-weight: 600;
     line-height: 1.55;
     text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 2px;
+    cursor: pointer;
   }
 
   .primary-nav > a:hover,
   .primary-nav > a:focus-visible,
   .research-trigger:hover,
   .research-trigger:focus-visible,
+  .primary-nav > a[aria-current='page'],
   .section-current .research-trigger {
-    color: #4d5d37;
+    color: var(--green);
   }
 
-  .primary-nav > a[aria-current="page"],
+  .primary-nav > a[aria-current='page'],
   .section-current .research-trigger {
     text-decoration-thickness: 2px;
   }
 
-  .research-dropdown {
-    position: relative;
-  }
-
-  .research-trigger {
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-  }
+  .research-dropdown { position: relative; }
 
   .research-trigger span {
     display: inline-block;
     margin-left: 2px;
     font-size: 0.72em;
-    text-decoration: none;
     transition: transform 140ms ease;
   }
 
   .research-menu {
     position: absolute;
     z-index: 30;
-    top: calc(100% - 1px);
+    top: calc(100% + 2px);
     left: -14px;
     min-width: 190px;
-    padding: 8px 0;
-    border: 1px solid #8a9873;
-    background: #fffdf5;
-    box-shadow: 3px 4px 0 rgb(77 93 55 / 14%);
+    padding: var(--space-2) 0;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    box-shadow: var(--shadow-menu);
     opacity: 0;
     pointer-events: none;
     transform: translateY(-4px);
@@ -101,22 +121,23 @@ const { active, researchPage } = Astro.props;
 
   .research-menu a {
     display: block;
-    padding: 7px 14px;
-    color: #6d4931;
-    font-size: 0.88rem;
-    font-weight: bold;
+    padding: var(--space-2) 14px;
+    color: var(--brown);
+    font-size: var(--fs-small);
+    font-weight: 600;
     white-space: nowrap;
   }
 
   .research-menu a:hover,
   .research-menu a:focus-visible,
-  .research-menu a[aria-current="page"] {
-    color: #4d5d37;
-    background: #eef1e2;
+  .research-menu a[aria-current='page'] {
+    background: var(--tint-hover);
+    color: var(--green);
   }
 
   .research-dropdown:hover .research-menu,
-  .research-dropdown:focus-within .research-menu {
+  .research-dropdown:focus-within .research-menu,
+  .research-dropdown.is-open .research-menu {
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
@@ -124,25 +145,19 @@ const { active, researchPage } = Astro.props;
   }
 
   .research-dropdown:hover .research-trigger span,
-  .research-dropdown:focus-within .research-trigger span {
+  .research-dropdown:focus-within .research-trigger span,
+  .research-dropdown.is-open .research-trigger span {
     transform: rotate(180deg);
   }
 
   @media (max-width: 720px) {
     .primary-nav {
-      position: static;
-      padding: 7px 14px;
-      border-top: 1px dashed #4d5d37;
-      background: #fffdf5;
+      gap: 0 14px;
+      padding: var(--space-2) var(--gutter);
+      border-top: 1px dashed var(--rule-strong);
+      background: var(--paper);
     }
 
-    .primary-nav > a,
-    .research-trigger {
-      padding-right: 14px;
-    }
-
-    .research-menu {
-      left: 0;
-    }
+    .research-menu { left: 0; }
   }
 </style>

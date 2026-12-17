@@ -1,0 +1,27 @@
+---
+import type { Publication } from '../data/publications';
+
+interface Props {
+  publications: Publication[];
+  small?: boolean;
+}
+
+const { publications, small = false } = Astro.props;
+
+// Highlight my own name in every author list.
+const SELF = 'Son Dinh-Van';
+const authorParts = (authors: string) => authors.split(SELF);
+---
+
+<ol class:list={['citations', small && 'citations--small']}>
+  {publications.map((publication) => (
+    <li>
+      <span class="venue-tag">{publication.tag}</span>
+      <p class="citation">
+        {authorParts(publication.authors).map((part, i) => (
+          <>{i > 0 && <strong class="self">{SELF}</strong>}{part}</>
+        ))}, “{publication.href ? <a href={publication.href}>{publication.title}</a> : publication.title},” <em>{publication.venue}</em>
+      </p>
+    </li>
+  ))}
+</ol>

@@ -1,16 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PrimaryNav from '../components/PrimaryNav.astro';
 
 const affiliation = 'WMG, University of Warwick';
 
-const groups = [
+interface Person {
+  name: string;
+  degree?: string;
+  period: string;
+  topic: string;
+  outcome?: string;
+}
+
+const groups: { title: string; people: Person[] }[] = [
   {
     title: 'Postdoc',
     people: [
       {
         name: 'Zhanle Zhao',
-        period: 'Oct 2026 - present',
+        period: 'Oct 2026 – present',
         topic: 'Reconfigurable Intelligent Surfaces for Resilient Communication in Manufacturing',
       },
     ],
@@ -20,7 +27,7 @@ const groups = [
     people: [
       {
         name: 'Xinjie Luo',
-        period: 'Oct 2025 - Oct 2029',
+        period: 'Oct 2025 – Oct 2029',
         topic: 'Chaotic-Cavity-Backed Dynamic Metasurface Antennas for Holographic MIMO Communications',
       },
     ],
@@ -31,20 +38,21 @@ const groups = [
       {
         name: 'Zhanle Zhao',
         degree: 'PhD',
-        period: 'Oct 2022 - Oct 2026',
+        period: 'Oct 2022 – Oct 2026',
         topic: 'Performance and Energy Analysis of Vehicle-to-Vehicle Communication for Rural Areas',
+        outcome: 'Now postdoc at WMG',
       },
       {
         name: 'Yunqi Xu',
         degree: 'MSc',
-        period: 'Oct 2025 - Oct 2026',
+        period: 'Oct 2025 – Oct 2026',
         topic: 'AI-Driven Wireless Sensing for Smart Manufacturing',
         outcome: 'Distinction',
       },
       {
         name: 'Xinjie Luo',
         degree: 'MSc',
-        period: 'Oct 2024 - Oct 2025',
+        period: 'Oct 2024 – Oct 2025',
         topic: 'Advancing intelligent transportation systems: Enhancing V2X communication through 6G-enabled technologies',
         outcome: 'Distinction',
       },
@@ -56,254 +64,66 @@ const groups = [
 <BaseLayout
   title="People · Son Dinh-Van"
   description="Meet the postdoctoral researchers, PhD students and alumni who have worked with Son Dinh-Van at WMG, University of Warwick."
+  active="people"
 >
-  <div class="page">
-    <header class="site-header">
-      <div class="site-title">
-        <a class="site-name" href="/">Son Dinh-Van</a>
-        <p>Welcome to my website</p>
-      </div>
-      <PrimaryNav active="people" />
-    </header>
+  <section class="section section--title">
+    <h1>People</h1>
+  </section>
 
-    <main>
-      <section class="section">
-        <h1>People</h1>
-      </section>
+  {groups.map((group, index) => (
+    <section class:list={['section', index % 2 === 0 && 'section--alt']}>
+      <h2>{group.title}</h2>
+      <ul class="entries">
+        {group.people.map((person) => (
+          <li>
+            <h3 class="person-line">
+              <strong class="person-name">{person.name}</strong>{person.degree && ` (${person.degree})`}<span class="person-meta">, {affiliation} · <span class="nowrap">{person.period}</span>{person.outcome && <> · <strong class="highlight">{person.outcome}</strong></>}</span>
+            </h3>
+            <p class="person-topic">{person.topic}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 
-      {groups.map((group) => (
-        <section class="section">
-          <h2>{group.title}</h2>
-          <ol class="people-list">
-            {group.people.map((person) => (
-              <li class="person-entry">
-                <h3>
-                  <strong>{person.name}</strong>{'degree' in person && ` (${person.degree})`}, {affiliation}. <span class="period">{person.period}.</span>
-                </h3>
-                <p class="person-detail">
-                  {person.topic}
-                  {'outcome' in person && person.outcome && <span class="outcome"> — {person.outcome}</span>}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
-
-      <section class="section prospective" id="join-us">
-        <h2>Join Us</h2>
-        <p>
-          If you’re interested in pursuing a PhD under my supervision, joining me as a postdoctoral researcher or collaborating on a project, please get in touch.
-        </p>
-        <p>For prospective PhD students, the following are helpful:</p>
-        <ul>
-          <li>A good background in mathematics, machine learning, signal processing or wireless communications</li>
-          <li>A research direction that genuinely interests you</li>
-          <li>A willingness to work hard — trust me, it pays off</li>
-        </ul>
-        <p>
-          Email: <a href="mailto:son.v.dinh@warwick.ac.uk">son.v.dinh@warwick.ac.uk</a>
-        </p>
-      </section>
-    </main>
-
-    <footer>
-      <a href="/">← Return to the home page</a>
-    </footer>
-  </div>
+  <section class="section section--warm" id="join-us">
+    <h2>Join Us</h2>
+    <p>
+      If you’re interested in pursuing a PhD under my supervision, joining me as a postdoctoral researcher or collaborating on a project, please get in touch.
+    </p>
+    <p>For prospective PhD students, the following are helpful:</p>
+    <ul>
+      <li>A good background in mathematics, machine learning, signal processing or wireless communications</li>
+      <li>A research direction that genuinely interests you</li>
+      <li>A willingness to work hard — trust me, it pays off</li>
+    </ul>
+    <p>
+      Email: <a href="mailto:son.v.dinh@warwick.ac.uk">son.v.dinh@warwick.ac.uk</a>
+    </p>
+  </section>
 </BaseLayout>
 
 <style>
-  :global(body) {
+  .person-line {
     margin: 0;
-    background: #dde2d3;
-    color: #25251f;
-    font-family: "Trebuchet MS", Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.55;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    font-weight: 400;
+    line-height: 1.45;
   }
 
-  :global(html) {
-    scroll-behavior: smooth;
-    scroll-padding-top: 12px;
+  .person-name { font-weight: 600; }
+
+  .person-meta { color: var(--ink-muted); }
+
+  .person-meta .highlight {
+    color: var(--ink);
+    font-weight: 600;
   }
 
-  a {
-    color: #6d4931;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  a:hover,
-  a:focus-visible { color: #4d5d37; }
-
-  .page {
-    width: min(1000px, calc(100% - 32px));
-    min-height: 100vh;
-    margin: 24px auto;
-    background-color: #fffdf5;
-    background-image: radial-gradient(rgb(109 73 49 / 12%) 1px, transparent 1px);
-    background-size: 14px 14px;
-    overflow: hidden;
-  }
-
-  .site-header {
-    position: relative;
-    border-bottom: 1px solid #4d5d37;
-    background: #dfe7c9;
-  }
-
-  .site-title {
-    display: flex;
-    width: 100%;
-    flex-direction: column;
-    padding: 20px 24px 17px;
-  }
-
-  .site-title p {
-    margin: 0;
-    color: #525b46;
-  }
-
-  .site-name {
-    display: block;
-    margin: 0 0 3px;
-    color: #4d5d37;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 2rem;
-    font-weight: bold;
-    line-height: 1.15;
-    text-decoration: none;
-  }
-
-  nav {
-    position: absolute;
-    top: 20px;
-    right: 22px;
-    display: flex;
-    flex-wrap: wrap;
-    padding: 8px 0 8px 22px;
-    background: transparent;
-  }
-
-  nav a {
-    padding: 3px 18px 3px 0;
-    color: #6d4931;
-    font-size: 0.9rem;
-    font-weight: bold;
-  }
-
-  nav a[aria-current="page"] {
-    color: #4d5d37;
-    text-decoration-thickness: 2px;
-  }
-
-  .section {
-    padding: 16px 34px;
-    background: rgb(255 253 245 / 94%);
-    border-top: 1px solid #9ca888;
-  }
-
-  .section:first-child {
-    border-top: 0;
-  }
-
-  .prospective {
-    background: rgb(245 240 227 / 96%);
-  }
-
-  h1,
-  h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    line-height: 1.2;
-  }
-
-  h1 {
-    margin: 0;
-    color: #4d5d37;
-    font-size: 2.15rem;
-  }
-
-  h2 {
-    margin: 0 0 14px;
-    color: #3f403b;
-    font-size: 1.55rem;
-  }
-
-  p { margin: 0 0 16px; }
-
-  ul {
-    margin: -4px 0 16px;
-    padding-left: 24px;
-  }
-
-  li::marker { color: #6d4931; }
-
-  .people-list {
-    display: grid;
-    gap: 20px;
-    margin: 0;
-    padding-inline-start: 1.5rem;
-  }
-
-  .person-entry {
-    line-height: 1.4;
-    color: #525b46;
-  }
-
-  .person-entry h3 {
-    margin: 0;
-    font: inherit;
-    font-size: 0.94rem;
-    color: #5f624f;
-  }
-
-  .person-entry::marker,
-  .person-entry strong {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.1rem;
-    font-weight: bold;
-    color: #4d5d37;
-  }
-
-  .period { white-space: nowrap; }
-  .person-detail { margin: 4px 0 0; }
-
-  .outcome {
-    color: #5f624f;
-    white-space: nowrap;
-  }
-
-  footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 14px 34px;
-    border-top: 1px solid #4d5d37;
-    background: #dfe7c9;
-    color: #525b46;
-    font-size: 0.78rem;
-  }
-
-  footer p { margin: 0; }
-
-  @media (max-width: 680px) {
-    .page {
-      width: 100%;
-      margin: 0;
-    }
-
-    .site-title { padding: 17px 16px 14px; }
-    .site-name { font-size: 1.55rem; }
-    .site-title p { font-size: 0.82rem; }
-    nav {
-      position: static;
-      padding: 7px 14px;
-      border-top: 1px dashed #4d5d37;
-      background: #fffdf5;
-    }
-    nav a { padding-right: 14px; }
-    .section { padding: 14px 20px; }
-    footer { padding: 13px 20px; }
+  .person-topic {
+    margin: var(--space-1) 0 0;
+    font-style: italic;
   }
 </style>

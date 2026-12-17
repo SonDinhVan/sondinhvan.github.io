@@ -1,31 +1,67 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PrimaryNav from '../components/PrimaryNav.astro';
 
-const talks = [
-  { title: 'Reconfigurable Intelligent Surface: An Alternative Perspective on Configuration', detail: 'Workshop on Enabling Technologies for 6G & Beyond · Middlesex University, London, UK · 2026 · 40+ academics and students', href: 'https://www.eventbrite.co.uk/e/workshop-on-enabling-technologies-for-6g-beyond-hybrid-workshop-tickets-2000660520473?aff=ebdssbdestsearch' },
-  { title: 'Reconfigurable Intelligent Surfaces: From Theory to Implementation', detail: 'NI Round Table, Wireless Round Table Conference · Birmingham, UK · 2026 · 40+ academic and industry experts', href: 'https://www.yottavolt.com/wireless-round-table-conference/' },
-  { title: '5G Channel Measurement in Manufacturing', detail: 'IET Antennas & Propagation Colloquium · Online · 2024 · 480 attendees', href: 'https://engx.theiet.org/b/blogs/posts/iet-antennas-propagation-colloquium' },
-];
+// Templates (see website_rules.md → Activities). Line 2 fields keep this order; omit unknown fields.
+// Talks:      Event · Location · Year · Highlight
+// Media:      Outlet · Year · Highlight
+// Leadership: Role · Location · Year · Highlight
 
-const mediaMentions = [
-  { title: 'Testing 5G for Connected Vehicles', detail: 'Electronics Weekly · 2023 · with Rohde & Schwarz', href: 'https://www.electronicsweekly.com/news/research-news/testing-5g-for-connected-vehicles-2023-11/' },
-];
+interface Entry {
+  title: string;
+  href?: string;
+  fields: string[];
+  highlight?: string;
+}
 
-const organising = [
+const talks: Entry[] = [
   {
-    role: 'Organising Committee',
+    title: 'Reconfigurable Intelligent Surface: An Alternative Perspective on Configuration',
+    href: 'https://www.eventbrite.co.uk/e/workshop-on-enabling-technologies-for-6g-beyond-hybrid-workshop-tickets-2000660520473?aff=ebdssbdestsearch',
+    fields: ['Workshop on Enabling Technologies for 6G & Beyond', 'Middlesex University, London, UK', '2026'],
+    highlight: '40+ academics and students',
+  },
+  {
+    title: 'Reconfigurable Intelligent Surfaces: From Theory to Implementation',
+    href: 'https://www.yottavolt.com/wireless-round-table-conference/',
+    fields: ['NI Days, Wireless Round Table Conference', 'Birmingham, UK', '2026'],
+    highlight: '40+ academic and industry experts',
+  },
+  {
+    title: '5G Channel Measurement in Manufacturing',
+    href: 'https://engx.theiet.org/b/blogs/posts/iet-antennas-propagation-colloquium',
+    fields: ['IET Antennas & Propagation Colloquium', 'Online', '2024'],
+    highlight: '480 attendees',
+  },
+];
+
+const mediaMentions: Entry[] = [
+  {
+    title: 'Testing 5G for Connected Vehicles',
+    href: 'https://www.electronicsweekly.com/news/research-news/testing-5g-for-connected-vehicles-2023-11/',
+    fields: ['Electronics Weekly', '2023'],
+    highlight: 'with Rohde & Schwarz',
+  },
+];
+
+const leadership: Entry[] = [
+  {
     title: 'WMG Annual Conference 2026: AI and Sustainability',
-    detail: 'December 2026 · 150 attendees',
+    fields: ['Organising Committee', '2026'],
+    highlight: '150 attendees',
   },
   {
-    role: 'Organising Committee · Session Chair',
     title: 'WMG Annual Conference 2025: Recycling and Circular Economy',
-    detail: 'December 2025 · 100+ attendees · Session chair',
+    fields: ['Organising Committee and Session Chair (2 sessions)', '2025'],
+    highlight: '100+ attendees',
   },
 ];
 
-const reviewers = [
+const memberships = [
+  'Member of the Institute of Electrical and Electronics Engineers (IEEE)',
+  'Associate Fellow of the Higher Education Academy (AFHEA)',
+];
+
+const reviewing = [
   'IEEE Transactions on Wireless Communications',
   'IEEE Transactions on Communications',
   'IEEE Transactions on Networking',
@@ -35,126 +71,53 @@ const reviewers = [
   'IEEE Wireless Communications Letters',
   'IEEE Global Communications Conference (GLOBECOM), 2026',
 ];
+
+const entrySections = [
+  { heading: 'Invited Talks', entries: talks },
+  { heading: 'Media Mentions', entries: mediaMentions },
+  { heading: 'Academic Leadership & Organisation', entries: leadership },
+];
 ---
 
-<BaseLayout title="Activities · Son Dinh-Van" description="Invited talks, conference organisation and academic reviewing by Son Dinh-Van.">
-  <div class="page">
-    <header class="site-header">
-      <div class="site-title">
-        <a class="site-name" href="/">Son Dinh-Van</a>
-        <p>Welcome to my website</p>
-      </div>
-      <PrimaryNav active="activities" />
-    </header>
+<BaseLayout
+  title="Activities · Son Dinh-Van"
+  description="Invited talks, conference organisation and academic reviewing by Son Dinh-Van."
+  active="activities"
+>
+  <section class="section section--title">
+    <h1>Activities</h1>
+  </section>
 
-    <main>
-      <section class="section">
-        <h1>Activities</h1>
-      </section>
+  {entrySections.map((group, index) => (
+    <section class:list={['section', index % 2 === 0 && 'section--alt']}>
+      <h2>{group.heading}</h2>
+      <ul class="entries">
+        {group.entries.map((entry) => (
+          <li>
+            <h3 class="entry-title">
+              {entry.href ? <a href={entry.href}>{entry.title}</a> : entry.title}
+            </h3>
+            <p class="entry-meta">
+              {entry.fields.join(' · ')}{entry.highlight && <> · <span class="highlight">{entry.highlight}</span></>}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 
-      <section class="section">
-        <h2>Invited Talks</h2>
-        <ol class="activity-list">
-          {talks.map((talk) => (
-            <li class="activity-entry">
-              <h3><a href={talk.href}>{talk.title}</a></h3>
-              <p>{talk.detail}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+  <section class="section">
+    <h2>Professional Membership &amp; Recognition</h2>
+    <ul class="entries">
+      {memberships.map((item) => <li><p class="entry-single">{item}</p></li>)}
+    </ul>
+  </section>
 
-      <section class="section">
-        <h2>Media Mentions</h2>
-        <div class="activity-list">
-          {mediaMentions.map((mention) => (
-            <article class="activity-entry">
-              <h3><a href={mention.href}>{mention.title}</a></h3>
-              <p>{mention.detail}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section class="section">
-        <h2>Academic Leadership &amp; Organisation</h2>
-        <div class="activity-list">
-          {organising.map((item) => (
-            <article class="activity-entry leadership-entry">
-              <h3>{item.role}</h3>
-              <p class="event-title">{item.title}</p>
-              <p class="event-detail">{item.detail}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section class="section">
-        <h2>Professional Membership &amp; Recognition</h2>
-        <ul>
-          <li>Member of the Institute of Electrical and Electronics Engineers (IEEE)</li>
-          <li>Associate Fellow of the Higher Education Academy (AFHEA)</li>
-        </ul>
-      </section>
-
-      <section class="section">
-        <h2>Reviewing</h2>
-        <p>Reviewers for journals and conferences in wireless communications and related areas, including:</p>
-        <ul>
-          {reviewers.map((journal) => <li>{journal}</li>)}
-        </ul>
-      </section>
-    </main>
-
-    <footer>
-      <a href="/">← Return to the home page</a>
-    </footer>
-  </div>
+  <section class="section section--alt">
+    <h2>Reviewing</h2>
+    <p>Reviewers for journals and conferences in wireless communications and related areas, including:</p>
+    <ul class="entries">
+      {reviewing.map((venue) => <li><p class="entry-single">{venue}</p></li>)}
+    </ul>
+  </section>
 </BaseLayout>
-
-<style>
-  :global(body) { margin: 0; background: #dde2d3; color: #25251f; font-family: "Trebuchet MS", Arial, sans-serif; font-size: 16px; line-height: 1.55; }
-  * { box-sizing: border-box; }
-  a { color: #6d4931; text-decoration: underline; text-underline-offset: 2px; }
-  a:hover, a:focus-visible { color: #4d5d37; }
-  .page { width: min(1000px, calc(100% - 32px)); min-height: 100vh; margin: 24px auto; background-color: #fffdf5; background-image: radial-gradient(rgb(109 73 49 / 12%) 1px, transparent 1px); background-size: 14px 14px; overflow: hidden; }
-  .site-header { position: relative; border-bottom: 1px solid #4d5d37; background: #dfe7c9; }
-  .site-title { display: flex; width: 100%; flex-direction: column; padding: 20px 24px 17px; }
-  .site-title p { margin: 0; color: #525b46; }
-  .site-name { display: block; margin: 0 0 3px; color: #4d5d37; font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: bold; line-height: 1.15; text-decoration: none; }
-  nav { position: absolute; top: 20px; right: 22px; display: flex; flex-wrap: wrap; padding: 8px 0 8px 22px; background: transparent; }
-  nav a { padding: 3px 18px 3px 0; color: #6d4931; font-size: 0.9rem; font-weight: bold; }
-  nav a[aria-current="page"] { color: #4d5d37; text-decoration-thickness: 2px; }
-  .section { padding: 30px 34px; border-top: 1px solid #9ca888; background: rgb(255 253 245 / 94%); }
-  .section:first-child { border-top: 0; }
-  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
-  h1 { margin: 0; color: #4d5d37; font-size: 2.15rem; }
-  h2 { margin: 0 0 16px; color: #3f403b; font-size: 1.55rem; }
-  h3 { margin: 0; color: #4d5d37; font-size: 1.16rem; }
-  p { margin: 0 0 16px; }
-  .activity-list { margin: 0; padding-left: 28px; }
-  .activity-entry { padding: 5px 0 11px; }
-  .activity-entry h3 { color: #25251f; font-family: inherit; font-size: 1rem; }
-  .activity-entry h3 a { color: #6d4931; }
-  .activity-entry h3 a:hover,
-  .activity-entry h3 a:focus-visible { color: #4d5d37; }
-  .activity-entry p { margin: 2px 0 0; color: #525b46; }
-  .leadership-entry h3 { color: #4d5d37; font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; }
-  .leadership-entry .event-title { margin-top: 7px; color: #25251f; font-weight: bold; }
-  .leadership-entry .event-detail { margin-top: 1px; }
-  ul { margin: 0; padding-left: 24px; }
-  li { margin: 3px 0; }
-  li::marker { color: #6d4931; }
-  footer { display: flex; justify-content: space-between; gap: 20px; padding: 14px 34px; border-top: 1px solid #4d5d37; background: #dfe7c9; color: #525b46; font-size: 0.78rem; }
-  footer p { margin: 0; }
-  @media (max-width: 720px) {
-    .page { width: 100%; margin: 0; }
-    .site-title { padding: 17px 16px 14px; }
-    .site-name { font-size: 1.55rem; }
-    .site-title p { font-size: 0.82rem; }
-    nav { position: static; padding: 7px 14px; border-top: 1px dashed #4d5d37; background: #fffdf5; }
-    nav a { padding-right: 14px; }
-    .section { padding: 26px 20px; }
-    footer { padding: 13px 20px; }
-  }
-</style>

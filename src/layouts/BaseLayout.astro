@@ -1,10 +1,24 @@
 ---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource/source-sans-3/400.css';
+import '@fontsource/source-sans-3/400-italic.css';
+import '@fontsource/source-sans-3/600.css';
+import '../styles/global.css';
+import PrimaryNav from '../components/PrimaryNav.astro';
+
+type Section = 'home' | 'research' | 'publications' | 'activities' | 'people' | 'contact';
+
 interface Props {
   title: string;
   description: string;
+  active: Section;
+  researchPage?: 'vision' | 'themes';
+  wide?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, active, researchPage, wide = false } = Astro.props;
+const isHome = active === 'home';
 ---
 
 <!doctype html>
@@ -13,7 +27,11 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f3eee5" />
+    <meta name="theme-color" content="#dde2d3" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -23,7 +41,27 @@ const { title, description } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <slot />
+    <div class:list={['page', wide && 'page--wide']}>
+      <header class="site-header">
+        <div class="site-title">
+          {isHome
+            ? <h1 class="site-name">Son Dinh-Van</h1>
+            : <a class="site-name" href="/">Son Dinh-Van</a>}
+          <p class="site-welcome">Welcome to my website</p>
+        </div>
+        <PrimaryNav active={active} researchPage={researchPage} />
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      {!isHome && (
+        <footer class="site-footer">
+          <a href="/">← Return to the home page</a>
+        </footer>
+      )}
+    </div>
 
     <script>
       const currentOrigin = window.location.origin;
@@ -42,101 +80,3 @@ const { title, description } = Astro.props;
     </script>
   </body>
 </html>
-
-<style is:global>
-  :root {
-    --ink: #1c2d2a;
-    --ink-soft: #52615d;
-    --paper: #f7f3ec;
-    --paper-deep: #eee6da;
-    --white: #fffdf8;
-    --teal: #1d6258;
-    --teal-dark: #13483f;
-    --coral: #d76f51;
-    --coral-soft: #f2d6c9;
-    --line: rgba(28, 45, 42, 0.15);
-    --shadow: 0 18px 50px rgba(40, 52, 47, 0.08);
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-  }
-
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a {
-    color: inherit;
-  }
-
-  button,
-  a {
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--coral);
-    outline-offset: 4px;
-  }
-
-  ::selection {
-    background: var(--coral-soft);
-  }
-
-  .container {
-    width: min(1120px, calc(100% - 40px));
-    margin-inline: auto;
-  }
-
-  .section-kicker {
-    margin: 0 0 0.65rem;
-    color: var(--coral);
-    font-size: 0.76rem;
-    font-weight: 750;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .section-title {
-    max-width: 760px;
-    margin: 0;
-    font-family: var(--serif);
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: 500;
-    letter-spacing: -0.035em;
-    line-height: 1.06;
-  }
-
-  .section-intro {
-    max-width: 700px;
-    margin: 1.25rem 0 0;
-    color: var(--ink-soft);
-    font-size: 1.05rem;
-  }
-
-  @media (max-width: 640px) {
-    .container {
-      width: min(100% - 28px, 1120px);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-</style>
