@@ -47,7 +47,7 @@
   --fs-h2: 1.65rem;
   --fs-h3: 1.2rem;
   --fs-h4: 1rem;
-  --fs-entry: 1.05rem;
+  --fs-entry: 1.2rem;
   --fs-body: 1.0625rem;
   --fs-small: 0.9375rem;
   --fs-caption: 0.8125rem;
@@ -385,7 +385,7 @@ ol:last-child { margin-bottom: 0; }
 .entry-meta {
   margin: var(--space-1) 0 0;
   color: var(--ink-muted);
-  font-size: var(--fs-small);
+  font-size: var(--fs-body);
   line-height: 1.45;
 }
 
